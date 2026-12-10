@@ -1,0 +1,20 @@
+{
+  "name": "رحلة بيان إلى عالم اللؤلؤ",
+  "short_name": "رحلة بيان",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff4c2",
+  "theme_color": "#fff4c2",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
