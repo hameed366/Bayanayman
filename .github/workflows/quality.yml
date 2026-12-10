@@ -1,0 +1,40 @@
+name: Bayan web build and quality
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/core.cjs
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test game
+        run: |
+          python3 -m http.server 8080 >server.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
+          node tests/ui.cjs
+      - name: Package web app
+        run: |
+          mkdir -p dist
+          cp index.html game.js icon.svg manifest.webmanifest sw.js .nojekyll dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bayan-Web-PWA
+          path: dist/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Bayan-Visual-Review
+          path: screenshots/
